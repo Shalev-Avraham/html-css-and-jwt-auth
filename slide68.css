@@ -1,0 +1,24 @@
+/* General styling for all buttons */
+button {
+    background-color: #00FF00;
+    color: #ffffff;          /* Change 1: Changed text color from red to white */
+    font-size: 18pt;
+    margin: 10px;
+    border-radius: 8px;     /* Change 2: Added rounded corners to all buttons */
+}
+
+/* Specific styling using ID selector */
+#danger-btn {
+    background-color: #FF3333; /* Change 3: Changed danger background from blue to red */
+}
+
+/* Specific styling using Class selector */
+.green-bg {
+    background-color: #000000;
+}
+
+/* Change 4: Added a brand new custom class that did not exist in the original slide */
+.custom-purple {
+    background-color: #8A2BE2; 
+    font-weight: bold;
+}
