@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <form method="post" action="http://localhost:89/login">
+        <input name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password">
+        <input type="submit" value="Login">
+    </form>
+
+    <script>
+        document.forms[0].onsubmit = async (e) => {
+            e.preventDefault();
+            
+            const data = {
+                username: document.getElementsByTagName('input')[0].value,
+                password: document.getElementsByTagName('input')[1].value
+            };
+
+            // Post request to exchange credentials for a token
+            const res = await fetch(document.forms[0].action, {
+                method: 'post',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            const json = await res.json();
+
+            if (res.status != 201) {
+                alert('Invalid username and/or password');
+            } else {
+                // Requesting the protected index route with the received token
+                const authorizedRes = await fetch('http://localhost:89/', {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'authorization': 'bearer ' + json.token
+                    }
+                });
+                
+                const result = await authorizedRes.json();
+                alert('the secret data is: ' + result.data);
+            }
+        };
+    </script>
+</body>
+</html>
